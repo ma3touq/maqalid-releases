@@ -12,7 +12,7 @@
   body { font-family:'Tajawal',sans-serif; background:var(--bg); color:var(--text); line-height:1.9; }
   .wrap { max-width:640px; margin:0 auto; padding:24px 18px 60px; }
   header { text-align:center; padding:36px 0 24px; }
-  header .emoji { font-size:56px; }
+  header .appicon { width:96px; height:96px; border-radius:22px; box-shadow:0 4px 16px rgba(0,0,0,.4); }
   h1 { font-size:30px; font-weight:800; margin:8px 0 4px; }
   .tagline { color:var(--muted); font-size:16px; }
   .card { background:var(--card); border-radius:16px; padding:20px 18px; margin:16px 0; }
@@ -25,6 +25,12 @@
   .sha { direction:ltr; word-break:break-all; background:#0a140e; border-radius:10px; padding:10px 12px;
          font-family:monospace; font-size:12px; color:var(--muted); text-align:center; margin-top:10px; }
   .steps li { margin-bottom:10px; }
+  .shots { display:flex; gap:12px; overflow-x:auto; padding:6px 2px 12px; align-items:flex-start;
+           scroll-snap-type:x mandatory; }
+  .shots figure { flex:0 0 auto; scroll-snap-align:center; text-align:center; }
+  .shots img { width:170px; height:auto; border-radius:14px; border:1px solid #24402e; display:block; }
+  .shots figcaption { color:var(--muted); font-size:13px; margin-top:6px; max-width:170px; }
+  .vid { display:block; margin:6px auto 0; max-width:320px; width:100%; border-radius:14px; border:1px solid #24402e; }
   footer { text-align:center; color:var(--muted); font-size:14px; margin-top:28px; }
   a { color:var(--gold); }
 </style>
@@ -33,7 +39,7 @@
 <div class="wrap">
 
   <header>
-    <div class="emoji">📖</div>
+    <img class="appicon" src="icon.webp" alt="أيقونة التطبيق" width="96" height="96">
     <h1>مقاليد السماوات والأرض</h1>
     <div class="tagline">كتاب الأذكار والأدعية المأثورة، في تطبيق مجاني للأندرويد</div>
   </header>
@@ -57,7 +63,50 @@
     <p style="margin-top:10px;">التطبيق مجاني بالكامل، من غير إعلانات ولا اشتراكات.</p>
   </div>
 
-  <a class="dl" id="dlbtn" href="#">⬇️ تحميل التطبيق (APK)</a>
+  <div class="card">
+    <h2>عن الكتاب</h2>
+    <p><b>شرح مقاليد السماوات والارض</b></p>
+    <p>كتاب "مقاليد السماوات والأرض مع حصن المؤمن" هو كُتيب إسلامي يجمع مختارات من الأذكار والأدعية والآيات القرآنية للتحصين والرقية، وقد جمعه ورتبه الشيخ محمد يونس بن محمد عمر البالنبوري. انتشر هذا الكتاب بشكل واسع في العالم العربي، خاصة كهدية يوزعها الحجاج والمعتمرون</p>
+    <p style="margin-top:12px;"><b>أبرز محتويات الكتاب</b></p>
+    <p>يضم الكتيب مجموعة من الأوراد والآيات المقسمة لسهولة القراءة اليومية، وتشمل:</p>
+    <ul>
+      <li>أذكار الصباح والمساء. وأوراد الليل اليومية.</li>
+      <li>مختارات من الآيات القرآنية. مثل آيات الشفاء، وآيات السكينة، وآيات الوقاية والحرز، والمنجيات.</li>
+      <li>أدعية متنوعة. تشمل أدعية الاستعاذة، وأسماء الله الحسنى، وأدعية لقضاء الحوائج، وإزالة الهموم، والرزق.</li>
+      <li>حصن المؤمن. وهو قسم في آخر الكتاب يجمع أدعية مقسمة كأحزاب على أيام الأسبوع</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>فيديو توضيحي</h2>
+    <video class="vid" controls playsinline preload="none" poster="video-poster.jpg" src="maqalid-video.mp4"></video>
+  </div>
+
+  <div class="card">
+    <h2>صور من التطبيق</h2>
+    <div class="shots">
+      <figure><a href="s1-home.webp"><img src="s1-home.webp" alt="الصفحة الرئيسية" loading="lazy"></a><figcaption>الرئيسية ومتابعة القراءة</figcaption></figure>
+      <figure><a href="s2-settings.webp"><img src="s2-settings.webp" alt="الإعدادات بالوضع الليلي" loading="lazy"></a><figcaption>الإعدادات (الوضع الليلي)</figcaption></figure>
+      <figure><a href="s3-tasbih.webp"><img src="s3-tasbih.webp" alt="السبحة" loading="lazy"></a><figcaption>السبحة</figcaption></figure>
+      <figure><a href="s4-radio.webp"><img src="s4-radio.webp" alt="إذاعة القرآن الكريم" loading="lazy"></a><figcaption>إذاعة القرآن الكريم</figcaption></figure>
+      <figure><a href="s5-awrad.webp"><img src="s5-awrad.webp" alt="أورادي" loading="lazy"></a><figcaption>أورادي</figcaption></figure>
+      <figure><a href="s6-awrad-open.webp"><img src="s6-awrad-open.webp" alt="ورد مفتوح في أورادي" loading="lazy"></a><figcaption>ورد مفتوح</figcaption></figure>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>شرح سريع لكل قسم</h2>
+    <ul>
+      <li><b>الرئيسية:</b> كل أقسام الكتاب قدامك، وكارت المتابعة فوق بيكمّل قراءتك من آخر صفحة وقفت عندها.</li>
+      <li><b>صفحات الكتاب:</b> بتتقلب بالسحب زي الكتاب الحقيقي، ومعاك إشارة مرجعية، وزرار «حزب اليوم»، والذهاب لأي صفحة برقمها.</li>
+      <li><b>السبحة:</b> أذكار جاهزة وتقدر تضيف ذكر من عندك، وتحدد هدفك (٣٣ أو ١٠٠ أو بلا هدف)، والموبايل يهتز لما توصل له.</li>
+      <li><b>أورادي:</b> دفترك الخاص لأي آيات أو أدعية أو أذكار تحب تسجلها، ومعاه تصدير واستيراد ينقل أورادك لأي موبايل تاني.</li>
+      <li><b>إذاعة القرآن الكريم:</b> بث مباشر من القاهرة ومكة والمدينة، شغال في الخلفية وانت بتستخدم موبايلك، وتوقفه من الإشعار.</li>
+      <li><b>التذكيرات:</b> تحدد معاد كل ورد من الإعدادات، ودوس على التنبيه يفتحلك القسم على طول.</li>
+    </ul>
+  </div>
+
+  <a class="dl" id="dlbtn" href="#"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-4px;margin-left:4px;"><path d="M12 3v13m0 0l-5-5m5 5l5-5M4 21h16"/></svg> تحميل التطبيق (APK)</a>
   <div class="ver" id="ver">جاري معرفة آخر إصدار…</div>
   <div class="sha" id="sha" style="display:none;"></div>
 
